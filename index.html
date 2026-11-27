@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Guess Pro | Powered by C</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="badge">C BACKEND ENGINE</div>
+            <h1>Number Guess Pro</h1>
+            <p class="subtitle">Precision guessing powered by a live C HTTP server</p>
+        </header>
+
+        <!-- Setup Screen -->
+        <section id="setup-screen" class="card">
+            <div class="input-group">
+                <label for="player-name">Player Name</label>
+                <input type="text" id="player-name" placeholder="Enter your name" maxlength="20">
+            </div>
+
+            <label>Select Game Mode</label>
+            <div class="mode-grid">
+                <button class="mode-btn" data-mode="easy">
+                    <strong>Easy</strong>
+                    <span>1 – 50 • 8 tries</span>
+                </button>
+                <button class="mode-btn active" data-mode="medium">
+                    <strong>Medium</strong>
+                    <span>1 – 100 • 7 tries</span>
+                </button>
+                <button class="mode-btn" data-mode="hard">
+                    <strong>Hard</strong>
+                    <span>1 – 500 • 9 tries</span>
+                </button>
+                <button class="mode-btn" data-mode="time">
+                    <strong>Time Attack</strong>
+                    <span>1 – 100 • 45 sec</span>
+                </button>
+            </div>
+
+            <button id="start-btn" class="primary-btn">Start Game</button>
+        </section>
+
+        <!-- Game Screen -->
+        <section id="game-screen" class="card hidden">
+            <div class="stats-bar">
+                <div class="stat">
+                    <span>MODE</span>
+                    <strong id="stat-mode">MEDIUM</strong>
+                </div>
+                <div class="stat">
+                    <span id="stat-left-label">ATTEMPTS LEFT</span>
+                    <strong id="stat-left">7</strong>
+                </div>
+                <div class="stat">
+                    <span>ACTIVE RANGE</span>
+                    <strong id="stat-range">1 – 100</strong>
+                </div>
+            </div>
+
+            <!-- Visual Shrinking Range Bar -->
+            <div class="range-wrapper">
+                <div class="range-track">
+                    <div id="range-fill" class="range-fill"></div>
+                </div>
+            </div>
+
+            <!-- Heat Meter -->
+            <div class="heat-box">
+                <div class="heat-header">
+                    <span>PROXIMITY SENSOR</span>
+                    <strong id="heat-label">WAITING...</strong>
+                </div>
+                <div class="heat-track">
+                    <div id="heat-bar" class="heat-bar"></div>
+                </div>
+            </div>
+
+            <!-- Feedback Banner -->
+            <div id="feedback" class="feedback">Enter your first guess below</div>
+
+            <!-- Input Form -->
+            <div class="guess-row" id="guess-box">
+                <input type="number" id="guess-input" placeholder="Enter number..." autocomplete="off">
+                <button id="guess-btn" class="primary-btn">Guess</button>
+            </div>
+
+            <!-- Lifelines -->
+            <div class="lifelines">
+                <button class="hint-btn" id="hint-1" onclick="useHint(1)">Even / Odd <span>-50</span></button>
+                <button class="hint-btn" id="hint-2" onclick="useHint(2)">50-50 Cut <span>-100</span></button>
+                <button class="hint-btn" id="hint-3" onclick="useHint(3)">Last Digit <span>-150</span></button>
+            </div>
+            <p id="hint-text" class="hint-text"></p>
+
+            <!-- Guess History -->
+            <div class="history-section">
+                <span>HISTORY</span>
+                <div id="history-pills" class="pills"></div>
+            </div>
+
+            <button id="restart-btn" class="secondary-btn hidden" onclick="resetToMenu()">Play Again</button>
+        </section>
+
+        <!-- Leaderboard -->
+        <section class="card leaderboard-card">
+            <h2>Top Players <span class="file-tag">leaderboard.txt</span></h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Player</th>
+                        <th>Mode</th>
+                        <th>Score</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboard-body">
+                    <tr><td colspan="4" class="empty">No scores yet</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
